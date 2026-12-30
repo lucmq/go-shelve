@@ -8,7 +8,7 @@ test_patterns = [
 name = "go"
 
   [analyzers.meta]
-  import_root = "github.com/lucmq/go-shelve-tmp"
+  import_root = "github.com/lucmq/go-shelve"
 
 [[analyzers]]
 name = "test-coverage"
