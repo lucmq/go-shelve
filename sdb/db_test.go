@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -456,16 +457,6 @@ func TestDB_ShardLayout(t *testing.T) {
 	})
 }
 
-// sortedKeys returns the keys of m in ascending order.
-func sortedKeys(m map[string]string) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	slices.Sort(keys)
-	return keys
-}
-
 func TestDB_Items_ShardBoundaries(t *testing.T) {
 	seed := make(map[string]string)
 	for i := 0; i < 30; i++ {
@@ -477,7 +468,7 @@ func TestDB_Items_ShardBoundaries(t *testing.T) {
 	defer db.Close()
 
 	// Expected key slices
-	keysAsc := sortedKeys(seed)
+	keysAsc := slices.Sorted(maps.Keys(seed))
 	keysDesc := slices.Clone(keysAsc)
 	slices.Reverse(keysDesc)
 
@@ -522,7 +513,7 @@ func TestDB_Items_ShardBoundariesAfterDelete(t *testing.T) {
 	}
 
 	// Expected key slices
-	keysAsc := sortedKeys(seed) // [030 … 039]
+	keysAsc := slices.Sorted(maps.Keys(seed)) // [030 … 039]
 	keysDesc := slices.Clone(keysAsc)
 	slices.Reverse(keysDesc) // [039 … 030]
 
